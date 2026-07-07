@@ -1,0 +1,631 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+const navLinks = [
+  { href: "#o-nas", label: "O nas" },
+  { href: "#grupy", label: "Grupy" },
+  { href: "#plan-dnia", label: "Plan dnia" },
+  { href: "#zajecia", label: "Zajęcia" },
+  { href: "#cennik", label: "Cennik" },
+  { href: "#kontakt", label: "Kontakt" },
+];
+
+const grupy = [
+  {
+    nazwa: "Skrzatki",
+    wiek: "Żłobek • 1–3 lata",
+    liczebnosc: "max 12 dzieci",
+    kadra: "3 opiekunki + pomoc",
+    opis: "Najmłodsze skrzaty uczą się świata przez dotyk, smak i przytulanie. Dużo bliskości, stały rytm dnia i cierpliwe wprowadzanie w samodzielność — od łyżeczki po nocnik.",
+    kolor: "paper-sky",
+    r: "-3deg",
+    znak: "🧸",
+  },
+  {
+    nazwa: "Muchomorki",
+    wiek: "Przedszkole • 3–4 lata",
+    liczebnosc: "max 15 dzieci",
+    kadra: "2 nauczycielki",
+    opis: "Czas wielkich pytań i pierwszych przyjaźni. Zabawa jest tu nauką: budujemy, malujemy, śpiewamy i uczymy się mówić o emocjach, zanim wybuchną.",
+    kolor: "paper-sun",
+    r: "2deg",
+    znak: "🍄",
+  },
+  {
+    nazwa: "Leśne Duszki",
+    wiek: "Przedszkole • 5–6 lat",
+    liczebnosc: "max 18 dzieci",
+    kadra: "2 nauczycielki",
+    opis: "Starszaki szykują się do szkoły bez szkolnego stresu: czytanie metodą sylabową, matematyka na klockach, eksperymenty i projekty, które wymyślają same dzieci.",
+    kolor: "paper-grass",
+    r: "-2deg",
+    znak: "🦊",
+  },
+];
+
+const planDnia = [
+  { godz: "6:30–8:30", tytul: "Dzień dobry!", opis: "Schodzenie się skrzatów i swobodna zabawa w kącikach zainteresowań.", pin: "-4deg", r: "-2.5deg" },
+  { godz: "8:45", tytul: "Gimnastyka", opis: "Poranne rozruszanie rączek i nóżek przy muzyce.", pin: "3deg", r: "2deg" },
+  { godz: "9:00", tytul: "Śniadanie", opis: "Ciepłe i pachnące, prosto z naszej kuchni.", pin: "-2deg", r: "-1.5deg" },
+  { godz: "9:30–11:45", tytul: "Zajęcia + ogród", opis: "Zajęcia programowe, a potem spacer albo szaleństwo w ogrodzie — w każdą pogodę.", pin: "4deg", r: "2.5deg" },
+  { godz: "12:00", tytul: "Obiad", opis: "Dwa dania, zawsze z warzywami przemyconymi ze smakiem.", pin: "-3deg", r: "-2deg" },
+  { godz: "12:30–14:00", tytul: "Cisza i bajka", opis: "Młodsi leżakują, starsi słuchają bajek i odpoczywają po swojemu.", pin: "2deg", r: "1.5deg" },
+  { godz: "14:15", tytul: "Podwieczorek", opis: "Słodka (ale mądra) przerwa na drugą część dnia.", pin: "-4deg", r: "-2.5deg" },
+  { godz: "14:30–17:30", tytul: "Zajęcia dodatkowe", opis: "Rytmika, angielski, sensoplastyka — i odbiór skrzatów do domu.", pin: "3deg", r: "2deg" },
+];
+
+const zajecia = [
+  { nazwa: "Rytmika", info: "2 × w tygodniu", bg: "bg-crayon text-white", r: "-4deg", size: "text-2xl md:text-3xl" },
+  { nazwa: "Angielski", info: "codziennie, przez zabawę", bg: "bg-sky text-white", r: "3deg", size: "text-3xl md:text-4xl" },
+  { nazwa: "Sensoplastyka", info: "1 × w tygodniu (uwaga: będzie brudno!)", bg: "bg-sun text-ink", r: "-2deg", size: "text-2xl md:text-3xl" },
+  { nazwa: "Logopeda", info: "przesiew + zajęcia indywidualne", bg: "bg-grass text-white", r: "4deg", size: "text-xl md:text-2xl" },
+  { nazwa: "Dogoterapia", info: "raz w miesiącu — pies Borówka", bg: "bg-candy text-white", r: "-3deg", size: "text-2xl md:text-3xl" },
+];
+
+const cennikWspolne = [
+  "opieka w godz. 6:30–17:30",
+  "wszystkie zajęcia dodatkowe w cenie",
+  "materiały plastyczne i wyprawka twórcza",
+  "opieka logopedy i psychologa",
+  "ubezpieczenie NNW",
+];
+
+const opinie = [
+  {
+    tekst: "Staś płakał pierwszego dnia… ja płakałam dłużej. Po tygodniu wchodził do sali bez oglądania się za siebie. Panie mają anielską cierpliwość i naprawdę znają nasze dziecko.",
+    autor: "Magda K.",
+    kto: "mama Stasia (Skrzatki)",
+    kolor: "bg-white",
+    r: "-2deg",
+    tape: "tape",
+  },
+  {
+    tekst: "Zosia w wieku 4 lat poprawia moją wymowę po angielsku. Poza tym: własna kuchnia to złoto — dziecko z alergią na mleko je to samo, co reszta, tylko w swojej wersji.",
+    autor: "Tomasz W.",
+    kto: "tata Zosi (Muchomorki)",
+    kolor: "bg-sun/40",
+    r: "2deg",
+    tape: "tape tape-2",
+  },
+  {
+    tekst: "Szukaliśmy miejsca, które nie jest przechowalnią. Antek wraca z głową pełną pomysłów, a my dostajemy zdjęcia i krótką relację z dnia. Widać, że ktoś to wszystko przemyślał.",
+    autor: "Karolina i Paweł",
+    kto: "rodzice Antka (Leśne Duszki)",
+    kolor: "bg-sky/15",
+    r: "-1.5deg",
+    tape: "tape tape-2",
+  },
+  {
+    tekst: "Pola opowiada o psie Borówce częściej niż o nas. Dogoterapia, ogród, teatrzyki — tu się naprawdę dużo dzieje. Polecam każdemu rodzicowi z Grunwaldu i okolic.",
+    autor: "Aneta M.",
+    kto: "mama Poli (Muchomorki)",
+    kolor: "bg-candy/20",
+    r: "2.5deg",
+    tape: "tape",
+  },
+];
+
+const krokiRekrutacji = [
+  { nr: "1", tytul: "Zadzwoń lub napisz", opis: "Umówimy Was na spotkanie i spacer po Akademii — najlepiej rano, gdy widać nas w akcji." },
+  { nr: "2", tytul: "Dzień adaptacyjny", opis: "Bezpłatny dzień próbny z rodzicem u boku. Skrzat sprawdza nas, my poznajemy skrzata." },
+  { nr: "3", tytul: "Witamy w Akademii!", opis: "Podpisujemy umowę, wręczamy wyprawkę i przypinamy znaczek z imieniem na szatni." },
+];
+
+const kontakt = {
+  adres: "ul. Jarzębinowa 8, 60-185 Poznań",
+  tel: "61 847 22 15",
+  kom: "512 384 976",
+  email: "kontakt@akademiaskrzatow.pl",
+  godziny: "poniedziałek–piątek 6:30–17:30",
+};
+---
+
+<Layout>
+  <!-- ─── NAWIGACJA ─────────────────────────────────────────── -->
+  <nav id="nav" class="fixed left-0 right-0 z-50 transition-all duration-300">
+    <div class="max-w-6xl mx-auto px-4 md:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="sticker bg-sun text-ink text-lg md:text-xl -rotate-3 hover:rotate-0 transition-transform duration-300 shrink-0">
+        Akademia Skrzatów
+      </a>
+      <div class="hidden lg:flex items-center gap-6">
+        {navLinks.map((l) => (
+          <a href={l.href} class="nav-link text-ink">{l.label}</a>
+        ))}
+        <a href="#rekrutacja" class="sticker bg-crayon text-white text-base rotate-2 hover:rotate-0 hover:-translate-y-0.5 transition-transform duration-300">Zapisy!</a>
+      </div>
+      <button id="burger" aria-label="Otwórz menu" class="lg:hidden sticker bg-white text-ink text-base rotate-2 px-3 py-1.5">
+        Menu ✏️
+      </button>
+    </div>
+    <!-- menu mobilne: kartka przypięta pod nawigacją -->
+    <div id="mobile-menu" class="hidden lg:hidden mx-4 mt-2 paper tape p-6 flex flex-col gap-4 text-center">
+      {navLinks.map((l) => (
+        <a href={l.href} class="font-display font-bold text-2xl text-ink hover:text-crayon transition-colors">{l.label}</a>
+      ))}
+      <a href="#rekrutacja" class="sticker bg-crayon text-white text-lg mx-auto -rotate-2">Zapisy!</a>
+    </div>
+  </nav>
+
+  <main id="top">
+    <!-- ─── HERO: kolaż ───────────────────────────────────────── -->
+    <header class="relative overflow-hidden pt-32 md:pt-40 pb-20 md:pb-28">
+      <!-- pływające kształty tła -->
+      <svg class="absolute -top-10 -left-16 w-64 md:w-96 opacity-90 float-b" viewBox="0 0 200 200" aria-hidden="true">
+        <path fill="#FFC145" d="M53.6,-56.9C68.2,-42.6,78.2,-21.3,77.6,-0.6C77,20.1,65.8,40.2,51.2,54.7C36.5,69.2,18.3,78.1,-1.9,80C-22.1,81.9,-44.1,76.9,-58.4,62.4C-72.6,47.9,-79.1,23.9,-77.6,1.5C-76.1,-20.9,-66.7,-41.8,-52.4,-56.1C-38.1,-70.4,-19.1,-78.1,1.1,-79.2C21.3,-80.3,42.9,-71.2,53.6,-56.9Z" transform="translate(100 100)" />
+      </svg>
+      <svg class="absolute top-24 right-[8%] w-10 md:w-16 text-crayon float-a" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 2l2.6 6.6L21 9.3l-5 4.6 1.5 6.8L12 17l-5.5 3.7L8 13.9 3 9.3l6.4-.7z" />
+      </svg>
+      <svg class="absolute bottom-16 left-[6%] w-8 md:w-12 text-candy float-b" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 2l2.6 6.6L21 9.3l-5 4.6 1.5 6.8L12 17l-5.5 3.7L8 13.9 3 9.3l6.4-.7z" />
+      </svg>
+      <svg class="absolute top-1/2 left-[42%] w-16 md:w-24 text-grass spin-slow opacity-70" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" aria-hidden="true">
+        <circle cx="50" cy="50" r="18" />
+        <path d="M50 10v12M50 78v12M10 50h12M78 50h12M22 22l8 8M70 70l8 8M78 22l-8 8M30 70l-8 8" />
+      </svg>
+
+      <div class="relative z-10 max-w-6xl mx-auto px-4 md:px-6 grid lg:grid-cols-12 gap-12 lg:gap-4 items-center">
+        <!-- tytuł: zajmuje 7 kolumn, nachodzi na kolaż -->
+        <div class="lg:col-span-7 lg:pr-0 relative z-20">
+          <span class="sticker bg-white text-ink text-sm md:text-base -rotate-2 inline-block mb-6">
+            Niepubliczne przedszkole i żłobek • Poznań
+          </span>
+          <h1 class="font-display font-extrabold leading-[0.95] text-ink" style="font-size: clamp(3rem, 9vw, 7rem);">
+            Tu rośnie<br />
+            <span class="inline-block bg-sun px-3 -rotate-2 rounded-lg">radość</span>
+            <span class="squiggle">i odwaga!</span>
+          </h1>
+          <p class="mt-8 max-w-md text-lg md:text-xl leading-relaxed">
+            Kameralna Akademia dla skrzatów od <strong>1. do 6. roku życia</strong>.
+            Małe grupy, własna kuchnia, ogród pełen błota (tego dobrego) i dorośli,
+            którzy naprawdę słuchają.
+          </p>
+          <div class="mt-8 flex flex-wrap items-center gap-5">
+            <a href="#rekrutacja" class="sticker bg-crayon text-white text-lg md:text-xl -rotate-2 hover:rotate-0 hover:-translate-y-1 transition-transform duration-300">
+              Zapisz swojego skrzata
+            </a>
+            <a href="#plan-dnia" class="nav-link text-lg">Zobacz nasz dzień ↓</a>
+          </div>
+        </div>
+
+        <!-- kolaż zdjęć: 5 kolumn, kartki nachodzą na siebie i na tytuł -->
+        <div class="lg:col-span-5 relative lg:-ml-16 z-10">
+          <div class="relative max-w-md mx-auto">
+            <div class="paper tape p-3 pb-10 rotate-2 bg-white hop">
+              <div class="aspect-[4/3] overflow-hidden rounded-xl bg-sun/30">
+                <img
+                  src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=1200&q=80"
+                  alt="Dzieci malujące farbami podczas zajęć plastycznych"
+                  class="w-full h-full object-cover" loading="eager" />
+              </div>
+              <p class="font-display font-bold text-center mt-3 text-ink/80">sensoplastyka w akcji ✷</p>
+            </div>
+            <div class="paper tape tape-2 p-2.5 pb-8 -rotate-6 bg-white absolute -bottom-14 -left-6 md:-left-14 w-44 md:w-56 hop">
+              <div class="aspect-square overflow-hidden rounded-lg bg-sky/20">
+                <img
+                  src="https://images.unsplash.com/photo-1596464716127-f2a82984de30?auto=format&fit=crop&w=800&q=80"
+                  alt="Kolorowe kredki na stoliku"
+                  class="w-full h-full object-cover" loading="lazy" />
+              </div>
+              <p class="font-display font-bold text-center mt-2 text-sm text-ink/80">nasze narzędzia pracy</p>
+            </div>
+            <span class="sticker bg-grass text-white text-base md:text-lg rotate-6 absolute -top-6 -right-3 md:-right-8">
+              Zapisy 2026/27 trwają!
+            </span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="zigzag zigzag-grass" aria-hidden="true"></div>
+
+    <!-- ─── O NAS ─────────────────────────────────────────────── -->
+    <section id="o-nas" class="relative py-20 md:py-28 overflow-hidden">
+      <div class="max-w-6xl mx-auto px-4 md:px-6 grid lg:grid-cols-12 gap-12 items-start">
+        <div class="lg:col-span-5 relative reveal" style="--r:-2deg;">
+          <div class="paper tape-corner relative p-3 pb-4 bg-white">
+            <div class="aspect-[3/4] overflow-hidden rounded-xl bg-grass/20">
+              <img
+                src="https://images.unsplash.com/photo-1516627145497-ae6968895b74?auto=format&fit=crop&w=1000&q=80"
+                alt="Małe dziecko bawiące się drewnianymi klockami"
+                class="w-full h-full object-cover" loading="lazy" />
+            </div>
+          </div>
+          <span class="sticker bg-sun text-ink text-base rotate-3 absolute -bottom-5 left-6">od 2014 roku</span>
+          <span class="sticker bg-white text-ink text-sm -rotate-6 absolute top-10 -right-2 md:-right-6">480 m² + ogród</span>
+        </div>
+        <div class="lg:col-span-7 lg:pl-8 lg:-mt-6">
+          <span class="sticker bg-sky text-white text-sm -rotate-2 inline-block mb-5 reveal">psst… to nasza misja</span>
+          <h2 class="font-display font-extrabold text-ink leading-tight reveal" style="font-size: clamp(2.2rem, 5.5vw, 4rem);">
+            Małe grupy, <span class="squiggle-sun">wielkie</span> sprawy
+          </h2>
+          <div class="mt-6 space-y-5 text-lg leading-relaxed max-w-xl reveal">
+            <p>
+              Akademia Skrzatów to <strong>kameralne przedszkole i żłobek</strong> na poznańskim
+              Grunwaldzie. Nie jesteśmy fabryką grzecznych dzieci — jesteśmy miejscem, gdzie
+              skrzaty uczą się przez zabawę, brudzenie i zadawanie stu pytań na godzinę.
+            </p>
+            <p>
+              Nasza kadra to <strong>9 nauczycielek i opiekunek</strong>, logopedka, psycholożka
+              i pani Krysia z kuchni, której pierogi mają w Akademii status kultowy. Wszystkie
+              panie regularnie się szkolą — ostatnio z Planu Daltońskiego i komunikacji NVC.
+            </p>
+          </div>
+          <!-- ręcznie porozrzucane "fakty" zamiast równej siatki -->
+          <div class="mt-10 flex flex-wrap gap-5 max-w-xl">
+            <div class="paper paper-sun px-6 py-4 -rotate-2 hop reveal" style="--r:-2deg;">
+              <p class="font-display font-extrabold text-3xl">45</p>
+              <p class="font-bold text-sm">skrzatów łącznie — i ani jednego więcej</p>
+            </div>
+            <div class="paper paper-sky px-6 py-4 rotate-2 mt-4 hop reveal" style="--r:2deg;">
+              <p class="font-display font-extrabold text-3xl">1:5</p>
+              <p class="font-bold text-sm">opiekun na dzieci w żłobku</p>
+            </div>
+            <div class="paper paper-candy px-6 py-4 -rotate-1 hop reveal" style="--r:-1deg;">
+              <p class="font-display font-extrabold text-3xl">365</p>
+              <p class="font-bold text-sm">dni w ogrodzie — pogoda to stan umysłu</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── GRUPY WIEKOWE ─────────────────────────────────────── -->
+    <section id="grupy" class="relative py-20 md:py-24">
+      <div class="max-w-6xl mx-auto px-4 md:px-6">
+        <div class="max-w-2xl">
+          <span class="sticker bg-crayon text-white text-sm rotate-2 inline-block mb-5 reveal">trzy gromadki</span>
+          <h2 class="font-display font-extrabold text-ink leading-tight reveal" style="font-size: clamp(2.2rem, 5.5vw, 4rem);">
+            Nasze <span class="squiggle">grupy</span>
+          </h2>
+        </div>
+        <!-- kartki celowo NIErówno: różne wysokości, rotacje, nachodzą na siebie na desktopie -->
+        <div class="mt-14 flex flex-col lg:flex-row lg:items-start gap-10 lg:gap-0">
+          {grupy.map((g, i) => (
+            <article
+              class={`paper ${g.kolor} tape ${i % 2 ? "tape-2" : ""} p-7 md:p-8 hop reveal lg:w-1/3 ${i === 1 ? "lg:mt-16 lg:-mx-4 lg:z-10" : ""} ${i === 2 ? "lg:mt-4" : ""}`}
+              style={`--r:${g.r};`}
+            >
+              <p class="text-4xl" aria-hidden="true">{g.znak}</p>
+              <h3 class="font-display font-extrabold text-3xl mt-3">{g.nazwa}</h3>
+              <p class="font-bold mt-1 opacity-90">{g.wiek}</p>
+              <p class="mt-4 leading-relaxed">{g.opis}</p>
+              <div class="mt-6 flex flex-wrap gap-2">
+                <span class="sticker bg-white text-ink text-xs -rotate-2">{g.liczebnosc}</span>
+                <span class="sticker bg-white text-ink text-xs rotate-2">{g.kadra}</span>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── PLAN DNIA: sznurek z przypinkami ──────────────────── -->
+    <section id="plan-dnia" class="py-20 md:py-28 bg-sky/10 overflow-hidden">
+      <div class="max-w-6xl mx-auto px-4 md:px-6">
+        <div class="flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <span class="sticker bg-grass text-white text-sm -rotate-2 inline-block mb-5 reveal">od świtu do odbioru</span>
+            <h2 class="font-display font-extrabold text-ink leading-tight reveal" style="font-size: clamp(2.2rem, 5.5vw, 4rem);">
+              Plan dnia na <span class="squiggle-sky">sznurku</span>
+            </h2>
+          </div>
+          <p class="font-display font-bold text-ink/60 text-lg reveal">← przesuń kartki →</p>
+        </div>
+      </div>
+      <!-- sznurek + wiszące kartki, przewijane w poziomie -->
+      <div class="mt-6 overflow-x-auto pb-8 plan-scroll">
+        <div class="relative min-w-max px-6 md:px-[max(1.5rem,calc((100vw-72rem)/2))]">
+          <svg class="absolute top-3 left-0 w-full h-14" viewBox="0 0 1200 56" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 14 Q 150 50 300 24 T 600 28 T 900 20 T 1200 30" fill="none" stroke="#2A241C" stroke-width="3" stroke-linecap="round" opacity="0.75" />
+          </svg>
+          <div class="flex gap-8 pt-16">
+            {planDnia.map((p) => (
+              <article class="pin paper bg-white w-60 shrink-0 p-5 hop" style={`--pin-r:${p.pin}; transform: rotate(${p.r});`}>
+                <span class="sticker bg-sun text-ink text-xs -rotate-2">{p.godz}</span>
+                <h3 class="font-display font-extrabold text-xl mt-3 text-ink">{p.tytul}</h3>
+                <p class="mt-2 text-sm leading-relaxed text-ink/80">{p.opis}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── ZAJĘCIA DODATKOWE: chmura naklejek ────────────────── -->
+    <section id="zajecia" class="py-20 md:py-28 relative overflow-hidden">
+      <svg class="absolute -bottom-24 -right-24 w-80 opacity-20 text-sky" viewBox="0 0 200 200" fill="currentColor" aria-hidden="true">
+        <path d="M53.6,-56.9C68.2,-42.6,78.2,-21.3,77.6,-0.6C77,20.1,65.8,40.2,51.2,54.7C36.5,69.2,18.3,78.1,-1.9,80C-22.1,81.9,-44.1,76.9,-58.4,62.4C-72.6,47.9,-79.1,23.9,-77.6,1.5C-76.1,-20.9,-66.7,-41.8,-52.4,-56.1C-38.1,-70.4,-19.1,-78.1,1.1,-79.2C21.3,-80.3,42.9,-71.2,53.6,-56.9Z" transform="translate(100 100)" />
+      </svg>
+      <div class="max-w-5xl mx-auto px-4 md:px-6 relative">
+        <div class="text-center max-w-2xl mx-auto">
+          <span class="sticker bg-candy text-white text-sm rotate-2 inline-block mb-5 reveal">wszystko w cenie czesnego</span>
+          <h2 class="font-display font-extrabold text-ink leading-tight reveal" style="font-size: clamp(2.2rem, 5.5vw, 4rem);">
+            Zajęcia <span class="squiggle">dodatkowe</span>
+          </h2>
+          <p class="mt-4 text-lg reveal">Bez dopłat i bez list rezerwowych — każdy skrzat korzysta ze wszystkiego.</p>
+        </div>
+        <!-- naklejki w różnych rozmiarach, porozrzucane -->
+        <div class="mt-14 flex flex-wrap justify-center items-center gap-x-6 gap-y-9">
+          {zajecia.map((z) => (
+            <div class={`sticker ${z.bg} ${z.size} hop reveal px-7 py-4`} style={`--r:${z.r};`}>
+              <span class="block">{z.nazwa}</span>
+              <span class="block font-body font-bold text-xs md:text-sm opacity-90 normal-case tracking-normal">{z.info}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <div class="zigzag zigzag-crayon" aria-hidden="true"></div>
+
+    <!-- ─── WYŻYWIENIE ────────────────────────────────────────── -->
+    <section id="wyzywienie" class="py-20 md:py-28">
+      <div class="max-w-6xl mx-auto px-4 md:px-6 grid lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-7 lg:order-2 lg:-ml-10 relative z-10">
+          <span class="sticker bg-grass text-white text-sm -rotate-2 inline-block mb-5 reveal">pani Krysia gotuje od 11 lat</span>
+          <h2 class="font-display font-extrabold text-ink leading-tight reveal" style="font-size: clamp(2.2rem, 5.5vw, 4rem);">
+            Własna kuchnia,<br /><span class="squiggle-sun">zero cateringu</span>
+          </h2>
+          <div class="mt-6 space-y-5 text-lg leading-relaxed max-w-xl reveal">
+            <p>
+              Cztery posiłki dziennie gotowane <strong>na miejscu</strong>, z sezonowych
+              produktów od lokalnych dostawców. Jadłospis układa dietetyczka, a zatwierdza…
+              rada skrzatów (serio, raz w miesiącu dzieci wybierają „obiad marzeń").
+            </p>
+            <p>
+              Prowadzimy diety: <strong>bezmleczną, bezglutenową i wegetariańską</strong> —
+              dziecko z alergią je to samo co reszta, tylko w bezpiecznej wersji. Woda i owoce
+              są dostępne przez cały dzień.
+            </p>
+          </div>
+          <div class="mt-8 flex flex-wrap gap-4">
+            <span class="sticker bg-sun text-ink text-base -rotate-2 hop reveal" style="--r:-2deg;">4 posiłki • 16 zł/dzień</span>
+            <span class="sticker bg-white text-ink text-base rotate-2 hop reveal" style="--r:2deg;">diety eliminacyjne bez dopłat</span>
+          </div>
+        </div>
+        <div class="lg:col-span-5 lg:order-1 relative reveal" style="--r:2deg;">
+          <div class="paper tape p-3 pb-10 bg-white">
+            <div class="aspect-[4/5] overflow-hidden rounded-xl bg-grass/20">
+              <img
+                src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=1000&q=80"
+                alt="Świeże kolorowe warzywa na blacie kuchennym"
+                class="w-full h-full object-cover" loading="lazy" />
+            </div>
+            <p class="font-display font-bold text-center mt-3 text-ink/80">wtorek: zupa „potwór z bagien” (szpinakowa)</p>
+          </div>
+          <span class="sticker bg-crayon text-white text-sm rotate-6 absolute -top-4 right-2">mniam!</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── CENNIK: dwie nachodzące kartki ────────────────────── -->
+    <section id="cennik" class="py-20 md:py-28 bg-sun/15 overflow-hidden">
+      <div class="max-w-6xl mx-auto px-4 md:px-6">
+        <div class="max-w-2xl">
+          <span class="sticker bg-sky text-white text-sm rotate-2 inline-block mb-5 reveal">bez gwiazdek i haczyków</span>
+          <h2 class="font-display font-extrabold text-ink leading-tight reveal" style="font-size: clamp(2.2rem, 5.5vw, 4rem);">
+            Ile kosztuje <span class="squiggle">Akademia?</span>
+          </h2>
+        </div>
+
+        <div class="mt-14 relative max-w-4xl mx-auto">
+          <div class="flex flex-col md:flex-row gap-10 md:gap-0">
+            <!-- żłobek -->
+            <div class="paper paper-sky tape p-8 md:p-10 md:w-1/2 hop reveal md:z-10" style="--r:-2deg;">
+              <h3 class="font-display font-extrabold text-3xl">Żłobek</h3>
+              <p class="font-bold opacity-90 mt-1">grupa Skrzatki • 1–3 lata</p>
+              <p class="font-display font-extrabold mt-6" style="font-size: clamp(2.6rem, 6vw, 4rem); line-height: 1;">
+                1450 zł<span class="text-xl font-bold opacity-80"> / mies.</span>
+              </p>
+              <p class="mt-2 text-sm opacity-90">z uwzględnieniem dofinansowania „Aktywny maluch"</p>
+              <ul class="mt-6 space-y-2.5 font-medium">
+                {cennikWspolne.map((c) => (
+                  <li class="flex gap-2.5"><span aria-hidden="true">✶</span><span>{c}</span></li>
+                ))}
+              </ul>
+            </div>
+            <!-- przedszkole: nachodzi na żłobek -->
+            <div class="paper bg-white tape tape-2 p-8 md:p-10 md:w-1/2 md:-ml-8 md:mt-14 hop reveal md:z-20" style="--r:2deg;">
+              <h3 class="font-display font-extrabold text-3xl text-ink">Przedszkole</h3>
+              <p class="font-bold text-ink/70 mt-1">Muchomorki i Leśne Duszki • 3–6 lat</p>
+              <p class="font-display font-extrabold text-ink mt-6" style="font-size: clamp(2.6rem, 6vw, 4rem); line-height: 1;">
+                950 zł<span class="text-xl font-bold text-ink/60"> / mies.</span>
+              </p>
+              <p class="mt-2 text-sm text-ink/60">czesne po odliczeniu dotacji gminnej</p>
+              <ul class="mt-6 space-y-2.5 font-medium text-ink/85">
+                {cennikWspolne.map((c) => (
+                  <li class="flex gap-2.5"><span class="text-crayon" aria-hidden="true">✶</span><span>{c}</span></li>
+                ))}
+              </ul>
+            </div>
+          </div>
+          <!-- naklejka wpisowego na styku kartek -->
+          <span class="sticker bg-crayon text-white text-base md:text-lg -rotate-6 absolute -top-7 right-4 md:left-1/2 md:right-auto md:-translate-x-1/2 z-30">
+            wpisowe 450 zł — raz, na zawsze
+          </span>
+        </div>
+
+        <p class="mt-14 text-center text-lg reveal">
+          Rodzeństwo? <span class="font-display font-extrabold bg-candy text-white px-2 rounded-md inline-block -rotate-1">−10% czesnego</span>
+          na drugie (i każde kolejne) dziecko. Wyżywienie: <strong>16 zł/dzień</strong>, odliczamy każdą zgłoszoną nieobecność.
+        </p>
+      </div>
+    </section>
+
+    <!-- ─── OPINIE ────────────────────────────────────────────── -->
+    <section id="opinie" class="py-20 md:py-28 relative overflow-hidden">
+      <svg class="absolute top-10 -left-10 w-40 text-sun opacity-60 float-a" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 2l2.6 6.6L21 9.3l-5 4.6 1.5 6.8L12 17l-5.5 3.7L8 13.9 3 9.3l6.4-.7z" />
+      </svg>
+      <div class="max-w-6xl mx-auto px-4 md:px-6">
+        <div class="max-w-2xl">
+          <span class="sticker bg-sun text-ink text-sm -rotate-2 inline-block mb-5 reveal">kartki od rodziców</span>
+          <h2 class="font-display font-extrabold text-ink leading-tight reveal" style="font-size: clamp(2.2rem, 5.5vw, 4rem);">
+            Rodzice <span class="squiggle-sky">piszą</span>
+          </h2>
+        </div>
+        <!-- karteczki poprzypinane nierówno w dwóch kolumnach -->
+        <div class="mt-14 grid md:grid-cols-2 gap-x-10 gap-y-12 max-w-4xl mx-auto">
+          {opinie.map((o, i) => (
+            <figure class={`paper ${o.kolor} ${o.tape} p-7 hop reveal ${i % 2 ? "md:mt-12" : ""}`} style={`--r:${o.r};`}>
+              <blockquote class="leading-relaxed text-ink/90">„{o.tekst}”</blockquote>
+              <figcaption class="mt-5">
+                <p class="font-display font-extrabold text-lg text-ink">{o.autor}</p>
+                <p class="text-sm text-ink/60 font-medium">{o.kto}</p>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── REKRUTACJA ────────────────────────────────────────── -->
+    <section id="rekrutacja" class="relative py-20 md:py-28 bg-crayon text-white overflow-hidden">
+      <svg class="absolute -top-16 right-[10%] w-52 opacity-25 text-white float-b" viewBox="0 0 200 200" fill="currentColor" aria-hidden="true">
+        <path d="M53.6,-56.9C68.2,-42.6,78.2,-21.3,77.6,-0.6C77,20.1,65.8,40.2,51.2,54.7C36.5,69.2,18.3,78.1,-1.9,80C-22.1,81.9,-44.1,76.9,-58.4,62.4C-72.6,47.9,-79.1,23.9,-77.6,1.5C-76.1,-20.9,-66.7,-41.8,-52.4,-56.1C-38.1,-70.4,-19.1,-78.1,1.1,-79.2C21.3,-80.3,42.9,-71.2,53.6,-56.9Z" transform="translate(100 100)" />
+      </svg>
+      <div class="relative max-w-6xl mx-auto px-4 md:px-6">
+        <div class="max-w-3xl">
+          <span class="sticker bg-white text-ink text-sm rotate-2 inline-block mb-6 reveal">rekrutacja przez cały rok</span>
+          <h2 class="font-display font-extrabold leading-[0.98] reveal" style="font-size: clamp(2.6rem, 7vw, 5.5rem);">
+            Zostań skrzatem<br />w 3 krokach
+          </h2>
+        </div>
+        <div class="mt-14 grid md:grid-cols-3 gap-10 md:gap-8">
+          {krokiRekrutacji.map((k, i) => (
+            <div class={`reveal ${i === 1 ? "md:mt-10" : ""} ${i === 2 ? "md:mt-2" : ""}`} style={`--r:${i % 2 ? "1.5deg" : "-1.5deg"};`}>
+              <span class="font-display font-extrabold text-3xl w-16 h-16 inline-flex items-center justify-center rounded-full border-4 border-dashed border-white/80 bg-white/10">
+                {k.nr}
+              </span>
+              <h3 class="font-display font-extrabold text-2xl mt-4">{k.tytul}</h3>
+              <p class="mt-2 leading-relaxed text-white/90">{k.opis}</p>
+            </div>
+          ))}
+        </div>
+        <div class="mt-14 flex flex-wrap items-center gap-6 reveal">
+          <a href="tel:+48512384976" class="sticker bg-sun text-ink text-xl md:text-2xl -rotate-2 hover:rotate-0 hover:-translate-y-1 transition-transform duration-300">
+            📞 512 384 976
+          </a>
+          <a href={`mailto:${kontakt.email}`} class="nav-link text-white text-lg" style="filter: brightness(10);">
+            {kontakt.email}
+          </a>
+          <p class="w-full text-white/85 text-sm max-w-md">
+            W grupach zostało kilka wolnych miejsc na rok 2026/27 — dzień adaptacyjny jest
+            bezpłatny i do niczego nie zobowiązuje.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── KONTAKT + MAPA ────────────────────────────────────── -->
+    <section id="kontakt" class="py-20 md:py-28">
+      <div class="max-w-6xl mx-auto px-4 md:px-6">
+        <div class="max-w-2xl">
+          <span class="sticker bg-grass text-white text-sm rotate-2 inline-block mb-5 reveal">wpadnijcie na spacer</span>
+          <h2 class="font-display font-extrabold text-ink leading-tight reveal" style="font-size: clamp(2.2rem, 5.5vw, 4rem);">
+            Gdzie nas <span class="squiggle">szukać?</span>
+          </h2>
+        </div>
+        <div class="mt-14 grid lg:grid-cols-12 gap-12 lg:gap-6 items-start">
+          <div class="lg:col-span-5 relative z-10">
+            <div class="paper bg-white tape p-8 hop reveal" style="--r:-1.5deg;">
+              <h3 class="font-display font-extrabold text-2xl text-ink">Akademia Skrzatów</h3>
+              <address class="not-italic mt-5 space-y-4 text-lg">
+                <p class="flex gap-3"><span aria-hidden="true">🏠</span><span>{kontakt.adres}</span></p>
+                <p class="flex gap-3"><span aria-hidden="true">☎️</span><span>tel. <a href="tel:+48618472215" class="font-bold underline decoration-crayon decoration-2 underline-offset-4">{kontakt.tel}</a><br />kom. <a href="tel:+48512384976" class="font-bold underline decoration-crayon decoration-2 underline-offset-4">{kontakt.kom}</a></span></p>
+                <p class="flex gap-3"><span aria-hidden="true">✉️</span><a href={`mailto:${kontakt.email}`} class="font-bold underline decoration-sky decoration-2 underline-offset-4 break-all">{kontakt.email}</a></p>
+                <p class="flex gap-3"><span aria-hidden="true">🕕</span><span>{kontakt.godziny}</span></p>
+              </address>
+              <p class="mt-6 text-sm text-ink/60 leading-relaxed">
+                Parking dla rodziców od strony ul. Jarzębinowej. 4 minuty pieszo
+                z przystanku „Jarzębinowa” (linie 63 i 91).
+              </p>
+            </div>
+            <span class="sticker bg-sun text-ink text-sm rotate-3 absolute -bottom-5 right-6">dzwońcie śmiało!</span>
+          </div>
+          <div class="lg:col-span-7 lg:-ml-10 reveal" style="--r:1.5deg;">
+            <div class="paper bg-white tape tape-2 p-3 pb-4">
+              <div class="rounded-xl overflow-hidden bg-sky/10">
+                <iframe
+                  src="https://www.google.com/maps?q=ul.+Jarz%C4%99binowa+8,+Pozna%C5%84&z=15&output=embed"
+                  width="100%"
+                  height="420"
+                  style="border:0;"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                  title="Mapa dojazdu do Akademii Skrzatów, ul. Jarzębinowa 8, Poznań"
+                ></iframe>
+              </div>
+              <p class="font-display font-bold text-center mt-3 text-ink/70">X marks the spot… znaczy: tu jesteśmy ✏️</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ─── STOPKA ──────────────────────────────────────────────── -->
+  <footer class="relative bg-ink text-paper pt-16 pb-10 overflow-hidden">
+    <div class="zigzag zigzag-sun absolute top-0 left-0 right-0" aria-hidden="true"></div>
+    <div class="max-w-6xl mx-auto px-4 md:px-6">
+      <div class="flex flex-col md:flex-row md:items-start justify-between gap-10">
+        <div>
+          <p class="font-display font-extrabold text-3xl -rotate-1 inline-block">Akademia Skrzatów</p>
+          <p class="mt-3 text-paper/70 max-w-xs leading-relaxed">
+            Niepubliczne przedszkole i żłobek<br />{kontakt.adres}<br />{kontakt.godziny}
+          </p>
+        </div>
+        <nav class="flex flex-wrap gap-x-6 gap-y-3 md:max-w-xs" aria-label="Stopka">
+          {navLinks.map((l) => (
+            <a href={l.href} class="font-display font-bold text-paper/80 hover:text-sun transition-colors">{l.label}</a>
+          ))}
+          <a href="#rekrutacja" class="font-display font-bold text-sun">Zapisy</a>
+        </nav>
+        <div class="text-paper/70 text-sm leading-relaxed md:text-right">
+          <p>tel. {kontakt.tel} • kom. {kontakt.kom}</p>
+          <p class="mt-1">{kontakt.email}</p>
+          <p class="mt-4 text-paper/50">Strona pokazowa — placówka i dane są fikcyjne.</p>
+        </div>
+      </div>
+      <div class="mt-12 pt-6 border-t-2 border-dashed border-paper/20 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-paper/60">
+        <p>© 2026 Akademia Skrzatów, Poznań</p>
+        <p class="font-display">
+          Przykładowa strona zrobiona przez
+          <a href="https://100strona.pl" target="_blank" rel="noopener" class="font-bold text-sun hover:text-paper transition-colors underline decoration-wavy underline-offset-4">3P sp. z o.o.</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+</Layout>
+
+<style is:global>
+  /* PUŁAPKA #2 ze SPEC: tło nawigacji po scrollu */
+  #nav.scrolled {
+    background: color-mix(in srgb, var(--color-paper) 92%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 3px dashed color-mix(in srgb, var(--color-ink) 18%, transparent);
+  }
+
+  /* kredkowe zygzaki-przerywniki */
+  .zigzag {
+    height: 16px;
+    background-repeat: repeat-x;
+    background-size: 40px 16px;
+  }
+  .zigzag-grass {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='16' viewBox='0 0 40 16'%3E%3Cpath d='M0 13 L10 3 L20 13 L30 3 L40 13' fill='none' stroke='%235FA052' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  }
+  .zigzag-crayon {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='16' viewBox='0 0 40 16'%3E%3Cpath d='M0 13 L10 3 L20 13 L30 3 L40 13' fill='none' stroke='%23F0544F' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  }
+  .zigzag-sun {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='16' viewBox='0 0 40 16'%3E%3Cpath d='M0 13 L10 3 L20 13 L30 3 L40 13' fill='none' stroke='%23FFC145' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  }
+
+  /* pasek przewijania planu dnia w stylu kredki */
+  .plan-scroll { scrollbar-color: var(--color-sky) transparent; }
+  .plan-scroll::-webkit-scrollbar { height: 8px; }
+  .plan-scroll::-webkit-scrollbar-thumb { background: var(--color-sky); border-radius: 999px; }
+  .plan-scroll::-webkit-scrollbar-track { background: transparent; }
+</style>
